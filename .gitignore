@@ -1,0 +1,8 @@
+node_modules/
+runs/*
+!runs/demo-20261128/
+!runs/trap-20261128/
+demo/frames/
+STOP
+.env
+.DS_Store

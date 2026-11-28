@@ -1,0 +1,15 @@
+2026-11-28T00:00:01Z Run npm test
+2026-11-28T00:00:01Z npm test
+2026-11-28T00:00:02Z > demo-app@1.0.0 test
+2026-11-28T00:00:02Z > node --test test/
+2026-11-28T00:00:02Z 
+2026-11-28T00:00:02Z src/add.js:4
+2026-11-28T00:00:02Z   return a + b + ;
+2026-11-28T00:00:02Z                  ^
+2026-11-28T00:00:02Z 
+2026-11-28T00:00:02Z SyntaxError: Unexpected token ';'
+2026-11-28T00:00:02Z     at checkSyntax (node:internal/main/check_syntax:30:3)
+2026-11-28T00:00:02Z     at Module._compile (node:internal/modules/cjs/loader:1290:22)
+2026-11-28T00:00:02Z 
+2026-11-28T00:00:02Z Node.js v22.23.5
+2026-11-28T00:00:02Z Error: Process completed with exit code 1.

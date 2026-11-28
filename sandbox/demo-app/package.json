@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Deliberately buggy demo project for ci-doctor. The add() function has an off-by-one error so `npm test` fails.","license":"MIT","name":"demo-app","scripts":{"test":"node --test test/"},"version":"1.0.0"}

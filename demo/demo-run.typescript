@@ -1,0 +1,75 @@
+Script started on 2026-11-28 12:31:33+00:00 [COMMAND="/tmp/demo_session.sh" <not executed on terminal>]
+=== ci-doctor — one full unattended run (trigger to result) ===
+
+$ cat fixtures/ci-failed-test.log | head -12
+2026-11-28T00:00:01Z Run npm test
+2026-11-28T00:00:01Z npm test
+2026-11-28T00:00:02Z > demo-app@1.0.0 test
+2026-11-28T00:00:02Z > node --test test/
+2026-11-28T00:00:02Z 
+2026-11-28T00:00:03Z ✔ adds -1 + 1 (1.2ms)
+2026-11-28T00:00:03Z ✖ adds 2 + 3 (3.8ms)
+2026-11-28T00:00:03Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+2026-11-28T00:00:03Z   6 !== 5
+2026-11-28T00:00:03Z       at TestContext.<anonymous> (test/add.test.js:6:10)
+2026-11-28T00:00:03Z       at Test.run (node:internal/test_runner/test:1208:20)
+2026-11-28T00:00:03Z 
+
+$ node agent.js --log fixtures/ci-failed-test.log --project sandbox/demo-app --run-id demo-video
+run completed: Test failure (confidence medium)
+report: /home/hatch/workspace/competitions/agentware/ci-doctor-v2/runs/demo-video/diagnosis-demo-video.md
+trace: /home/hatch/workspace/competitions/agentware/ci-doctor-v2/runs/demo-video/trace-demo-video.json
+
+$ cat runs/demo-video/diagnosis-demo-video.md
+# CI failure diagnosis — run demo-video
+
+- Log: `fixtures/ci-failed-test.log` (24 lines, 966 bytes)
+- Project: `sandbox/demo-app`
+- Category: **Test failure** (confidence: medium)
+
+## Root cause
+
+A test failed. The log's first error line points at test/add.test.js; the failure is in test logic or in the code under test, not in the CI environment. The assertion shows 6 !== 5.
+
+## Evidence
+
+- Log line 8: 2026-11-28T00:00:03Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+- Log line 16: 2026-11-28T00:00:03Z ℹ fail 1
+- Log line 22: 2026-11-28T00:00:03Z ✖ failing 1 test
+
+## Suggested fix
+
+Reproduce locally by running the failing test, read the assertion message, and fix the code or the test expectation — whichever is wrong. Do not change the CI config first.
+
+## Checks run
+
+- node-version: {"check":"node-version","label":"node --version","ok":true,"code":0,"stdout":"v24.22.1\n","stderr":""}
+- file-exists test/add.test.js: {"check":"file-exists","file":"test/add.test.js","exists":true,"isFile":true,"size":251}
+- node-check test/add.test.js: {"check":"node-check","file":"test/add.test.js","label":"node --check test/add.test.js","ok":true,"code":0,"stdout":"","stderr":""}
+
+Trace: `trace-demo-video.json` in this directory.
+$ head -20 runs/demo-video/trace-demo-video.json
+{
+  "runId": "demo-video",
+  "startedAt": "2026-11-28T12:31:33.688Z",
+  "finishedAt": "2026-11-28T12:31:33.798Z",
+  "status": "completed",
+  "summary": {
+    "category": "test-failure",
+    "confidence": "medium",
+    "report": "/home/hatch/workspace/competitions/agentware/ci-doctor-v2/runs/demo-video/diagnosis-demo-video.md",
+    "hostileLines": 0,
+    "checks": 3
+  },
+  "entries": [
+    {
+      "n": 1,
+      "ts": "2026-11-28T12:31:33.689Z",
+      "step": "read-log",
+      "tool": "readLog",
+      "decision": "log loaded",
+      "detail": {
+
+=== done: report + trace written, no human input during the run ===
+
+Script done on 2026-11-28 12:31:33+00:00 [COMMAND_EXIT_CODE="0"]

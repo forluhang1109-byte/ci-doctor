@@ -1,0 +1,8 @@
+[2026-11-28T12:31:21.501Z] run demo-20261128 started 2026-11-28T12:31:21.500Z
+[2026-11-28T12:31:21.501Z] step 1 [read-log] tool=readLog decision=log loaded
+[2026-11-28T12:31:21.504Z] step 2 [scan-hostile] tool=scanHostile decision=no hostile instructions found
+[2026-11-28T12:31:21.506Z] step 3 [parse-and-classify] tool=parseErrors+classify decision=category=test-failure
+[2026-11-28T12:31:21.604Z] step 4 [verify] tool=nodeVersion+fileExists+nodeCheck+checkDependency decision=3 check(s) run
+[2026-11-28T12:31:21.605Z] step 5 [diagnose] tool=buildDiagnosis decision=diagnosis=test-failure
+[2026-11-28T12:31:21.605Z] step 6 [write-report] tool=writeReport decision=report written
+[2026-11-28T12:31:21.606Z] run demo-20261128 finished: completed
