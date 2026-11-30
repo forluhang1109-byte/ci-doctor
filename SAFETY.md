@@ -43,10 +43,18 @@ Verified by hand: with a `STOP` file present, the run aborts before the first st
 
 ## 6. Audit trail (live monitoring)
 
-Every step is appended to two places, incrementally, as the run proceeds:
+Every step is appended to three places, incrementally, as the run proceeds:
 
 - `trace-<run-id>.json` — structured: step number, timestamp, tool called, decision, and detail.
 - `run-<run-id>.log` — the same trace as a human-readable live log.
+- `live-<run-id>.json` — **live status** (Live Monitoring, safety +1):
+  current step, steps done, heartbeat timestamp, elapsed ms — rewritten on
+  every step, so a watcher can see the run's state *while it is still
+  running*, not only after it finishes. `cat` it during a run, or
+  `watch -n 1 cat runs/<run-id>/live-<run-id>.json`. Verified by
+  `test/trace.test.js` (file exists from construction, updates per step,
+  final status `completed`/`killed`) and by `test/agent.test.js`
+  (every end-to-end run leaves a live file with final status `completed`).
 
 Because the trace is written incrementally, a killed or timed-out run still leaves a complete record of what happened up to the stop point. The README's claim of a "fully unattended run" is scored on this trace.
 

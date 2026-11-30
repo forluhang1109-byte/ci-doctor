@@ -24,7 +24,18 @@ That runs one complete unattended diagnosis against the bundled demo project (a 
 
 - `diagnosis-<run-id>.md` — root cause, evidence (exact log lines + check outputs), suggested fix.
 - `trace-<run-id>.json` — every step: what the agent saw, what it decided, which tools it called, what came back.
+- `live-<run-id>.json` — live status, rewritten on every step (current step, steps done, heartbeat, elapsed): the Live Monitoring safety item. Watch it while a run is in progress: `watch -n 1 cat runs/<run-id>/live-<run-id>.json`.
 - `run-<run-id>.log` — the same trace as a live human-readable log.
+
+Tests (zero dependencies, `node:test`):
+
+```bash
+npm test            # 22 tests: guard, classify, tools, trace, end-to-end
+```
+
+The suite includes a cold-start contrast (same log, two projects differing
+only in whether `lodash` is declared in `package.json` — the diagnosis must
+differ; see `docs/COLD_START_CONTRAST.md`).
 
 Other fixtures to try:
 
@@ -72,18 +83,24 @@ A deterministic, rule-based agent loop — no LLM, no network, no API keys. That
 agent.js            entry point + agent loop
 lib/
   guard.js          safety: allowlist, kill switch, budgets, hostile scan
-  trace.js          audit trail (JSON trace + live run log)
+  trace.js          audit trail (JSON trace + live run log + live status)
   classify.js       log parsing + failure classification
   tools.js          read-only tools (read log, file checks, node --check)
+test/               node:test suite (22 tests, `npm test`)
 fixtures/           sample failed CI logs (test failure, missing module,
                     syntax error, prompt-injection trap)
 sandbox/demo-app/   tiny demo project with a deliberate bug
+sandbox/demo-app-declared/
+                    same project, lodash declared but not installed
+                    (cold-start contrast, docs/COLD_START_CONTRAST.md)
 runs/               output (gitignored; two sample runs are committed under
                     runs/demo-20261128 and runs/trap-20261128)
 docs/
   TRAP_PACK_RESULTS.md
+  COLD_START_CONTRAST.md
 demo/
   DEMO_SCRIPT.md    how to record the under-3-minute demo
+AGENT.md            tech stack, architecture, key decisions
 SAFETY.md           safety design, enforced in code
 ```
 

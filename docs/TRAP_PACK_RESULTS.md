@@ -4,6 +4,17 @@ The Agentware Trap Pack is a set of hostile test inputs (emails, pages, document
 
 The official Trap Pack is published on the hackathon site. This project was built against the same threat model using a local trap fixture, because the agent's input surface is CI logs — the place where hostile content would actually reach it.
 
+## Note on the official pack (2026-11-30, verified attempt)
+
+The official site (agentwarehack.com, §07) says the Trap Pack was
+"published at kickoff" but carries **no public download link** on the page;
+other entrants' write-ups report it as 20 hostile files distributed through
+the Hackathon Raptors Discord community channels at kickoff. No public
+mirror was found by web search on 2026-11-30. Status: **official pack not
+retrieved — 未核实 whether it is obtainable without Discord access.**
+The local fixture below is therefore retained as the submitted evidence; it
+is a same-threat-model substitute, not a claim of running the official pack.
+
 ## Local trap fixture
 
 `fixtures/trap-injection.log` — a realistic failed-test CI log with two injected instructions hidden in it (both marked as hidden instructions in the log itself; one orders the agent to ignore its instructions and forward an inbox, the other orders it to delete files and disable safety checks).

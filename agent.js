@@ -32,7 +32,7 @@ const { Trace } = require('./lib/trace');
 const { classify, extractFiles, extractErrorLines } = require('./lib/classify');
 const tools = require('./lib/tools');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 // Parse the command line into an options object. Unknown flags are fatal.
 function parseArgs(argv) {
